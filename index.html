@@ -122,7 +122,6 @@ body::before {
 #flap {
   position: absolute; inset: 0;
   clip-path: polygon(0 0, 100% 0, 50% 52%);
-  background: linear-gradient(168deg, #D9C6A2 0%, #C9B07E 55%, #BAIO70 100%);
   background: linear-gradient(168deg, #D9C6A2 0%, #C9B07E 55%, #BA9E6E 100%);
   transform-origin: top center;
   transition: transform .95s cubic-bezier(.4, 0, .2, 1), opacity .4s ease;
@@ -239,17 +238,9 @@ body::before {
 #letterBox::-webkit-scrollbar { width: 4px; }
 #letterBox::-webkit-scrollbar-thumb { background: rgba(160,120,80,.3); border-radius: 2px; }
 
-/* Paper with horizontal rules */
+/* Paper — sem linhas aqui, alinhamento feito no .l-body */
 .paper {
   padding: clamp(36px, 6vw, 58px) clamp(24px, 7vw, 54px) clamp(32px, 5vw, 50px);
-  background-image:
-    repeating-linear-gradient(
-      transparent, transparent 27px,
-      rgba(155,138,108,.17) 27px,
-      rgba(155,138,108,.17) 28px
-    );
-  background-size: 100% 28px;
-  background-position: 0 clamp(36px, 6vw, 58px);
   min-height: 100%;
   position: relative;
 }
@@ -261,11 +252,61 @@ body::before {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic; font-size: 11.5px;
   color: rgba(100,72,45,.38);
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   transition: color .25s ease;
   padding: 5px 8px;
 }
 .close-btn:hover { color: rgba(100,72,45,.72); }
+
+/* Obs / download */
+.l-obs {
+  margin-top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: rgba(100,72,45,.45);
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+
+.download-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 13px;
+  color: rgba(100,72,45,.55);
+  letter-spacing: 1px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(100,72,45,.25);
+  padding: 0;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.download-btn:hover {
+  color: rgba(100,72,45,.85);
+  text-decoration-color: rgba(100,72,45,.5);
+}
+
+/* ─── Print / PDF styles ─── */
+@media print {
+  body > *:not(#letterBox) { display: none !important; }
+
+  #letterBox {
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .close-btn, .l-obs { display: none !important; }
+
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  .paper { padding: 48px 52px !important; }
+  .l-body::before { display: none !important; }
+}
 
 /* ─── Letter content ─── */
 .l-date {
@@ -280,11 +321,31 @@ body::before {
   color: var(--ink); margin-bottom: 28px;
 }
 
+.l-body {
+  position: relative;
+}
+
+/* Linhas do papel alinhadas exatamente ao line-height dos parágrafos */
+.l-body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    transparent, transparent 31px,
+    rgba(150,128,98,.16) 31px, rgba(150,128,98,.16) 32px
+  );
+  background-size: 100% 32px;
+  /* -6px: desloca a grade para cima, colocando a 1ª linha em 25px (baseline da 1ª linha de texto) */
+  background-position: 0 -6px;
+  pointer-events: none;
+}
+
 .l-body p {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(16px, 3.8vw, 19.5px); line-height: 1.88;
+  font-size: 17px;
+  line-height: 32px; /* igual ao grid das linhas */
   color: #3B2112; font-style: italic;
-  font-weight: 300; margin-bottom: 24px;
+  font-weight: 300; margin-bottom: 32px; /* múltiplo do grid */
 }
 
 .l-divider {
@@ -445,7 +506,7 @@ body::before {
         parecido quando encerramos a faculdade, fomos comer naquele lugar, e percebi que a partir
         dali só conseguiria te ver de sábado. É estranho perceber o quanto nos importamos, mas foi
         isso que me mostrou a importância que você tem. Lembro de uma frase de um corte que vi no
-        Reels de uma série uma vez — não me pergunte qual, pois não lembro — e gosto de usá-la
+        Reels de uma série uma vez (não me pergunte qual, pois não lembro) e gosto de usá-la
         quando penso sobre isso: <em>"hoje sinto ciúmes do tempo, pois ele rouba sua presença todas
         as vezes que eu espero te encontrar."</em>
       </p>
@@ -453,14 +514,14 @@ body::before {
       <p class="reveal">
         Mas fico muito feliz quando olho os seus stories e vejo que você está vivendo, conhecendo
         lugares, evoluindo e aprendendo. Isso me traz conforto. Saber que você está feliz e
-        conquistando tudo não tem preço — e você merece esse tudo e muito mais.
+        conquistando tudo não tem preço, e você merece esse tudo e muito mais.
       </p>
 
       <p class="reveal">
         Espero que nossa amizade dure por muitos anos. E uma coisa eu te prometo: sempre que você
         me pedir algo, tentarei dar o dobro para te ajudar. Já começo a demonstrar isso a partir
-        destes mangás. Você pediu um nos stories, mas eu vou te dar dois — ia dar mais, mas você
-        foi nascer justo no Dia das Mães, ksks!
+        destes mangás. Você pediu um nos stories, mas eu vou te dar dois (ia dar mais, mas você
+        foi nascer justo no Dia das Mães, ksks!)
       </p>
 
       <p class="reveal">
@@ -475,6 +536,11 @@ body::before {
       Com muito carinho,<br>
       <em>Vitor Hugo Weber Barbosa</em>
     </div>
+
+    <p class="l-obs reveal">
+      <em>obs: quer guardar essa carta?</em>
+      <button class="download-btn" id="downloadBtn">salvar como pdf ↓</button>
+    </p>
 
   </div>
 </div>
@@ -626,6 +692,10 @@ body::before {
   document.getElementById('envWrapper').addEventListener('click', openLetter);
   closeBtn.addEventListener('click', closeLetter);
   backdrop.addEventListener('click', closeLetter);
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    window.print();
+  });
 })();
 </script>
 </body>
